@@ -1,0 +1,30 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: DSSP-TargetDotNet-09
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: DSSP-TargetDotNet-09
+    sonarqube.org/project-key: dssp-targetdotnet-09
+    github.com/project-slug: BackstageSSPPoC/DSSP-TargetDotNet-09
+    argocd/app-name: dssp-targetdotnet-09-dev
+    prometheus.io/rule: "kube_pod_status_phase{pod=~'dssp-targetdotnet-09.*'}|phase,kube_pod_container_status_restarts_total{pod=~'dssp-targetdotnet-09.*'}|container"
+    prometheus.io/alert: "KubePodCrashLooping,KubeDeploymentReplicasMismatch,KubePodNotReady,KubeContainerWaiting,KubeContainerOOMKilled,KubeDeploymentRolloutStuck"
+    prometheus.io/labels: "namespace=dev"
+    grafana/overview-dashboard: 'http://34.29.242.32/grafana/d/ffuuiuytw0f0gb/backstage-view?var-pod_prefix=dssp-targetdotnet-09&var-namespace=dev&kiosk' 
+  tags:
+    - dotnet
+    - scaffolded
+spec:
+  type: service
+  lifecycle: Dev
+  owner: group:default/platform-team
+  system: dssp-platform
+  dependsOn:
+    - resource:default/github-actions
+    - resource:default/argocd
+    - resource:default/k8s-manifests
+    - resource:default/sonarqube
+    - resource:default/dockerhub-registry
+    - resource:default/prometheus
+    - resource:default/grafana
